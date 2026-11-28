@@ -4,6 +4,9 @@ spawn-sh-at-startup "wl-paste --type image --watch cliphist store"
 hotkey-overlay {
     skip-at-startup
 }
+output "DP-1" {
+	focus-at-startup
+}
 input {
     keyboard {
         xkb {

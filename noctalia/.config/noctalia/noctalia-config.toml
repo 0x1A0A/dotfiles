@@ -1,6 +1,9 @@
 [backdrop]
 tint_intensity = 0.29999999329447746
 
+[brightness]
+enable_ddcutil = true
+
 [bar.default]
 background_opacity = 0.60999998636543751
 capsule_thickness = 0.79999998584389687
