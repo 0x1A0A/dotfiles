@@ -21,7 +21,6 @@ vim.pack.add({
 
 	gh("mason-org/mason.nvim"),
 	gh("neovim/nvim-lspconfig"),
-	gh("mason-org/mason-lspconfig.nvim"),
 	gh("j-hui/fidget.nvim"),
 
 	gh("nvim-lua/plenary.nvim"),

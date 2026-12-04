@@ -29,18 +29,47 @@ autocmd("LspAttach", {
 
 local enable_server = {
 	"gdscript",
-	"bashls",
-	"glasgow",
-	"hls",
-	--"rust_analyzer",
-	"lua_ls",
-	"denols",
-	"vtsls",
-	"vue_ls",
-	--"ts_ls",
 	"ruby_lsp",
 }
 
-for _, server in ipairs(enable_server) do
-	vim.lsp.enable(server)
+local skip_server = {
+	"rust_analyzer",
+	"ts_ls",
+}
+
+local skip = {}
+
+for _, value in ipairs(skip_server) do
+	skip[value] = true
+end
+
+local ok, registry = pcall(require, "mason-registry")
+
+local function enable(name)
+	if name == nil then
+		return
+	end
+
+	if not skip[name] then
+		vim.lsp.enable(name)
+	end
+end
+
+if ok then
+	local package_to_lspconfig = {}
+
+	for _, pkg in ipairs(registry.get_installed_packages()) do
+		local lspconfig = vim.tbl_get(pkg.spec, "neovim", "lspconfig")
+		if lspconfig then
+			package_to_lspconfig[pkg.spec.name] = lspconfig
+		end
+	end
+
+	for _, lspserver in pairs(package_to_lspconfig) do
+		enable(lspserver)
+	end
+end
+
+for _, lspserver in ipairs(enable_server) do
+	enable(lspserver)
 end
