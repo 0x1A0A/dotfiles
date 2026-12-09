@@ -1,0 +1,7 @@
+[[language]]
+name = "erb"
+language-servers = ["ruby-lsp"]
+
+[language-server.ruby-lsp]
+command = "mise"
+args = ["exec", "--", "ruby-lsp"]
