@@ -4,4 +4,6 @@ window-padding-x=8
 window-padding-y=8
 font-family=FiraCode Nerd Font Mono,Noto Sans Thai
 
+window-decoration=false
+
 macos-option-as-alt=left
