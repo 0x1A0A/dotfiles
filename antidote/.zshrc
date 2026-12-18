@@ -45,6 +45,12 @@ eval "$(fzf --zsh)"
 export EDITOR=nvim
 export GIT_EDITOR=nvim
 
+# START Alias
+
+alias rm="echo Use 'rip' instead of rm."
+
+### END Alias
+
 ### ENV
 export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
